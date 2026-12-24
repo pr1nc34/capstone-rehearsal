@@ -1,5 +1,3 @@
-import { fileURLToPathBuffer } from "node:url";
-
 export type Status = "todo" | "doing" | "done"
 
 export type Task = {
@@ -47,10 +45,27 @@ export function filterTasks(tasks: Task[], filter: TaskFilter): Task[] {
         return false;
     }
 
-    if(filter.assignee !== undefined && task.assignee != filter.assignee){
+    if(filter.assignee !== undefined && task.assignee !== filter.assignee){
         return false;
     }
 
     return true;
   });
 }
+
+
+export function countByStatus(tasks : Task[]) : Record<Status, number>{
+
+    const counts : Record<Status, number> = {done: 0, doing: 0, todo: 0};
+
+    for (const task of tasks) {
+        counts[task.status]++; 
+    }
+
+    return counts;
+}
+
+export const findTask = (tasks : Task[], id : number) : Task | undefined => {
+
+    return tasks.find((task) => task.id === id);
+};
