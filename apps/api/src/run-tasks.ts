@@ -1,5 +1,4 @@
-import { title } from "node:process";
-import {groupByTag, type Task, filterTasks} from "./tasks.ts"
+import {groupByTag, type Task, filterTasks, countByStatus, findTask} from "./tasks.ts"
 
 const tasks: Task[] = [
 
@@ -33,3 +32,8 @@ printTitles("tag api", filterTasks(tasks, { tag: "api" }));
 printTitles("assignee Price", filterTasks(tasks, { assignee: "Price" }));
 printTitles("todo + db", filterTasks(tasks, { status: "todo", tag: "db" }));
 printTitles("no filter", filterTasks(tasks, {}));
+
+console.log(countByStatus(tasks));
+
+console.log(findTask(tasks, 3));
+console.log(findTask(tasks, 99))
