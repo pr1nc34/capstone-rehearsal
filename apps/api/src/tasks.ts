@@ -69,3 +69,7 @@ export const findTask = (tasks : Task[], id : number) : Task | undefined => {
 
     return tasks.find((task) => task.id === id);
 };
+
+export const titlesByStatus = (tasks: Task[], name: Status): string[] => {return tasks.filter((task) => task.status === name).map((task) => task.title)};
+
+export const updateTask = (task: Task, changes: Partial<Task>): Task => ({...task,...changes});
