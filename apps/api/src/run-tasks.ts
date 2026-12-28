@@ -1,4 +1,4 @@
-import {groupByTag, type Task, filterTasks, countByStatus, findTask} from "./tasks.ts"
+import {groupByTag, type Task, filterTasks, countByStatus, findTask, titlesByStatus, updateTask} from "./tasks.ts"
 
 const tasks: Task[] = [
 
@@ -37,3 +37,25 @@ console.log(countByStatus(tasks));
 
 console.log(findTask(tasks, 3));
 console.log(findTask(tasks, 99))
+
+console.log(titlesByStatus(tasks, "todo"));
+
+const demo: Task = {title: "ahhh", id : 6, status : "todo", tags: ["docs"]};
+
+console.log({ ...demo, status: "done" });
+console.log(demo);
+
+console.log(updateTask(demo, { status: "done" }));
+
+const describeTask = ({title, status} : Task) : string => `${title} is ${status}`;
+console.log(describeTask(demo));
+
+const missing = findTask(tasks, 99);
+console.log(missing?.title);
+if(missing === undefined){
+    console.log("no task 99")
+}else{
+    console.log(missing.title);
+}
+
+console.log(findTask([], 1));
