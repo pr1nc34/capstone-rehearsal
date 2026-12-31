@@ -1,0 +1,54 @@
+* {
+    box-sizing: border-box;
+}
+
+header{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+
+ul{
+    display: flex;
+    list-style: none;
+    padding: 20px;
+    gap: 20px;
+    justify-content: space-between;
+}
+
+body{
+    font-family: sans-serif;
+}
+
+.card{
+    background-color: maroon;
+    padding: 20px;
+    border: 2px solid black;
+    color: white;
+}
+
+.cards{
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 16px;
+}
+
+#contact{
+    background-color: purple;
+    color: white;
+}
+
+@media (width <= 600px) {
+  .cards {
+    grid-template-columns: 1fr;
+  }
+}
+
+.contactInfo {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    max-width: 300px;
+    padding: 40px;
+}
